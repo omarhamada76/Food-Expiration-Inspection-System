@@ -5,21 +5,23 @@ Stack::~Stack() {
 }
 
 void Stack::push(const Batch& batch) {
-    head = new Node{batch, head};
+    Node* newNode = new Node{batch, nullptr};
+    newNode->next = topNode;
+    topNode = newNode;
     ++count;
 }
 
 bool Stack::pop() {
     if (isEmpty()) return false;
-    Node* removed = head;
-    head = head->next;
+    Node* removed = topNode;
+    topNode = topNode->next;
     delete removed;
     --count;
     return true;
 }
 
 const Batch* Stack::top() const {
-    return head ? &head->batch : nullptr;
+    return topNode ? &topNode->batch : nullptr;
 }
 
 Queue::~Queue() {
@@ -29,40 +31,40 @@ Queue::~Queue() {
 void Queue::enqueue(int id) {
     Node* node = new Node{id, nullptr};
     if (isEmpty()) {
-        head = node;
+        frontNode = node;
     } else {
-        tail->next = node;
+        rearNode->next = node;
     }
-    tail = node;
+    rearNode = node;
     ++count;
 }
 
 bool Queue::dequeue() {
     if (isEmpty()) return false;
-    Node* removed = head;
-    head = head->next;
-    if (isEmpty()) tail = nullptr;
+    Node* removed = frontNode;
+    frontNode = frontNode->next;
+    if (isEmpty()) rearNode = nullptr;
     delete removed;
     --count;
     return true;
 }
 
 const int* Queue::front() const {
-    return head ? &head->id : nullptr;
+    return frontNode ? &frontNode->id : nullptr;
 }
 
 bool Queue::cancel(int id) {
     if (isEmpty()) return false;
-    if (head->id == id) return dequeue();
+    if (frontNode->id == id) return dequeue();
 
-    Node* previous = head;
+    Node* previous = frontNode;
     while (previous->next && previous->next->id != id) {
         previous = previous->next;
     }
     Node* removed = previous->next;
     if (!removed) return false;
     previous->next = removed->next;
-    if (removed == tail) tail = previous;
+    if (removed == rearNode) rearNode = previous;
     delete removed;
     --count;
     return true;
@@ -77,7 +79,9 @@ BatchList::~BatchList() {
 }
 
 Batch& BatchList::insert(const Batch& batch) {
-    head = new Node{batch, head};
+    Node* newNode = new Node{batch, nullptr};
+    newNode->next = head;
+    head = newNode;
     ++count;
     return head->batch;
 }
@@ -107,13 +111,17 @@ const Batch* BatchList::search(int id) const {
     return nullptr;
 }
 
-std::vector<const Batch*> BatchList::records() const {
-    std::vector<const Batch*> result;
-    result.reserve(count);
+void BatchList::traverse(void visit(const Batch&)) const {
     for (Node* node = head; node; node = node->next) {
-        result.push_back(&node->batch);
+        visit(node->batch);
     }
-    return result;
+}
+
+void BatchList::copyTo(const Batch* records[]) const {
+    int i = 0;
+    for (Node* node = head; node; node = node->next) {
+        records[i++] = &node->batch;
+    }
 }
 
 BatchIndex::~BatchIndex() {
@@ -128,31 +136,34 @@ void BatchIndex::clear(Node* node) {
 }
 
 bool BatchIndex::insert(Batch& batch) {
-    Node* parent = nullptr;
-    Node* current = root;
-    while (current) {
-        if (batch.id == current->batch->id) return false;
-        parent = current;
-        current = batch.id < current->batch->id ? current->left : current->right;
+    bool inserted = false;
+    root = insert(root, batch, inserted);
+    return inserted;
+}
+
+BatchIndex::Node* BatchIndex::insert(Node* node, Batch& batch, bool& inserted) {
+    if (!node) {
+        Node* newNode = new Node{&batch};
+        inserted = true;
+        return newNode;
     }
-    Node* node = new Node{&batch};
-    if (!parent) {
-        root = node;
-    } else if (batch.id < parent->batch->id) {
-        parent->left = node;
-    } else {
-        parent->right = node;
+    if (batch.id < node->batch->id) {
+        node->left = insert(node->left, batch, inserted);
+    } else if (batch.id > node->batch->id) {
+        node->right = insert(node->right, batch, inserted);
     }
-    return true;
+    return node;
 }
 
 Batch* BatchIndex::search(int id) const {
-    Node* node = root;
-    while (node) {
-        if (id == node->batch->id) return node->batch;
-        node = id < node->batch->id ? node->left : node->right;
-    }
-    return nullptr;
+    return search(root, id);
+}
+
+Batch* BatchIndex::search(const Node* node, int id) {
+    if (!node) return nullptr;
+    if (id == node->batch->id) return node->batch;
+    if (id < node->batch->id) return search(node->left, id);
+    return search(node->right, id);
 }
 
 void BatchIndex::erase(int id) {
@@ -180,16 +191,24 @@ BatchIndex::Node* BatchIndex::remove(Node* node, int id) {
     return node;
 }
 
-void BatchIndex::collect(const Node* node, bool preorder, std::vector<const Batch*>& result) {
-    if (!node) return;
-    if (preorder) result.push_back(node->batch);
-    collect(node->left, preorder, result);
-    if (!preorder) result.push_back(node->batch);
-    collect(node->right, preorder, result);
+void BatchIndex::inorder(void visit(const Batch&)) const {
+    inorder(root, visit);
 }
 
-std::vector<const Batch*> BatchIndex::records(bool preorder) const {
-    std::vector<const Batch*> result;
-    collect(root, preorder, result);
-    return result;
+void BatchIndex::inorder(const Node* node, void visit(const Batch&)) {
+    if (!node) return;
+    inorder(node->left, visit);
+    visit(*node->batch);
+    inorder(node->right, visit);
+}
+
+void BatchIndex::preorder(void visit(const Batch&)) const {
+    preorder(root, visit);
+}
+
+void BatchIndex::preorder(const Node* node, void visit(const Batch&)) {
+    if (!node) return;
+    visit(*node->batch);
+    preorder(node->left, visit);
+    preorder(node->right, visit);
 }

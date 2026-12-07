@@ -55,3 +55,11 @@ AI assistance was used to draft the implementation, tests and documentation. Rev
 1. In `Structures.cpp`, trace `Stack::push/pop` at the head and `Queue::enqueue/dequeue` at opposite ends. Each structure has its own node type and deletes its nodes when it is destroyed.
 2. In `main.cpp`, trace `add`, `inspect`, and `removeBatch` with the IDs in test 01. The list owns each batch, the BST points to that same batch, and the queue stores its ID. An expired batch goes into the stack as a separate copy before it is removed.
 3. In `BatchIndex::remove`, explain what the function returns for a leaf, a node with one child, and a node with two children. Then trace `insertionSort` on the three expiry dates in test 02.
+
+## Course implementation references
+
+- CS212 Lab 5, slides 5–9, 18–20 and 22–26, for singly linked list operations and linked-node Stack and Queue.
+- CS212 Lab 6, slides 10–15, 20–24 and 25–27, for recursive BST traversals, search, insertion and deletion.
+- CS212 Lab 7, slide 16, for array-based insertion sort.
+
+The linked nodes use C++ `new` and `delete` to construct and destroy records with string fields. The BST indexes unique active batch IDs and the sort works on a temporary array of pointers to those records.

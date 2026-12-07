@@ -4,7 +4,6 @@
 #include <iostream>
 #include <string_view>
 #include <utility>
-#include <vector>
 
 namespace {
 
@@ -72,17 +71,16 @@ void printBatch(const Batch& batch) {
               << " | " << batch.status << '\n';
 }
 
-void insertionSort(std::vector<const Batch*>& batches) {
-    for (std::size_t i = 1; i < batches.size(); ++i) {
-        const auto* batch = batches[i];
-        std::size_t gap = i;
-        while (gap > 0 && (batches[gap - 1]->expiry > batch->expiry ||
-               (batches[gap - 1]->expiry == batch->expiry &&
-                batches[gap - 1]->id > batch->id))) {
-            batches[gap] = batches[gap - 1];
-            --gap;
+void insertionSort(const Batch* records[], int count) {
+    for (int i = 1; i < count; ++i) {
+        const Batch* key = records[i];
+        int j = i - 1;
+        while (j >= 0 && (records[j]->expiry > key->expiry ||
+               (records[j]->expiry == key->expiry && records[j]->id > key->id))) {
+            records[j + 1] = records[j];
+            --j;
         }
-        batches[gap] = batch;
+        records[j + 1] = key;
     }
 }
 
@@ -192,21 +190,24 @@ class Application {
             std::cout << "Stock is empty.\n";
             return;
         }
-        std::vector<const Batch*> batches;
-        if (choice == 11 || choice == 12) {
-            const bool preorder = choice == 12;
-            std::cout << (preorder ? "ID preorder:\n" : "ID inorder:\n");
-            batches = index.records(preorder);
+        if (choice == 11) {
+            std::cout << "ID inorder:\n";
+            index.inorder(printBatch);
+        } else if (choice == 12) {
+            std::cout << "ID preorder:\n";
+            index.preorder(printBatch);
+        } else if (choice == 13) {
+            const int count = stock.size();
+            const Batch** records = new const Batch*[count];
+            stock.copyTo(records);
+            insertionSort(records, count);
+            std::cout << "Stock by expiry (insertion sort):\n";
+            for (int i = 0; i < count; ++i) printBatch(*records[i]);
+            delete[] records;
         } else {
-            batches = stock.records();
-            if (choice == 13) {
-                insertionSort(batches);
-                std::cout << "Stock by expiry (insertion sort):\n";
-            } else {
-                std::cout << "Stock list:\n";
-            }
+            std::cout << "Stock list:\n";
+            stock.traverse(printBatch);
         }
-        for (const Batch* batch : batches) printBatch(*batch);
     }
 
     void counts() const {

@@ -2,7 +2,6 @@
 #define STRUCTURES_H
 
 #include <string>
-#include <vector>
 
 struct Batch {
     int id;
@@ -17,7 +16,7 @@ class Stack {
         Batch batch;
         Node* next;
     };
-    Node* head = nullptr;
+    Node* topNode = nullptr;
     int count = 0;
 
 public:
@@ -29,7 +28,7 @@ public:
     void push(const Batch& batch);
     bool pop();
     const Batch* top() const;
-    bool isEmpty() const { return head == nullptr; }
+    bool isEmpty() const { return topNode == nullptr; }
     int size() const { return count; }
 };
 
@@ -38,8 +37,8 @@ class Queue {
         int id;
         Node* next;
     };
-    Node* head = nullptr;
-    Node* tail = nullptr;
+    Node* frontNode = nullptr;
+    Node* rearNode = nullptr;
     int count = 0;
 
 public:
@@ -52,7 +51,7 @@ public:
     bool dequeue();
     const int* front() const;
     bool cancel(int id);
-    bool isEmpty() const { return head == nullptr; }
+    bool isEmpty() const { return frontNode == nullptr; }
     int size() const { return count; }
 };
 
@@ -73,7 +72,8 @@ public:
     Batch& insert(const Batch& batch);
     bool erase(int id);
     const Batch* search(int id) const;
-    std::vector<const Batch*> records() const;
+    void traverse(void visit(const Batch&)) const;
+    void copyTo(const Batch* records[]) const;
     int size() const { return count; }
 };
 
@@ -87,7 +87,10 @@ class BatchIndex {
 
     static void clear(Node* node);
     static Node* remove(Node* node, int id);
-    static void collect(const Node* node, bool preorder, std::vector<const Batch*>& result);
+    static Node* insert(Node* node, Batch& batch, bool& inserted);
+    static Batch* search(const Node* node, int id);
+    static void inorder(const Node* node, void visit(const Batch&));
+    static void preorder(const Node* node, void visit(const Batch&));
 
 public:
     BatchIndex() = default;
@@ -98,7 +101,8 @@ public:
     bool insert(Batch& batch);
     void erase(int id);
     Batch* search(int id) const;
-    std::vector<const Batch*> records(bool preorder) const;
+    void inorder(void visit(const Batch&)) const;
+    void preorder(void visit(const Batch&)) const;
 };
 
 #endif
