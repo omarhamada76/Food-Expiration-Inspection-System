@@ -49,3 +49,9 @@ Batch IDs are unique for active inventory and remain fixed when a record is edit
 Fill the report fields in a PDF viewer that supports forms, then save the filled copy in the repository. Each member personalizes their own copy of the text template and submits it separately on eLearning with the same repository URL.
 
 AI assistance was used to draft the implementation, tests and documentation. Review and acknowledge that assistance in accordance with the course's academic-integrity requirements.
+
+## Code walkthrough for the discussion
+
+1. In `Structures.cpp`, trace `Stack::push/pop` at the head and `Queue::enqueue/dequeue` at opposite ends. Each structure has its own node type and deletes its nodes when it is destroyed.
+2. In `main.cpp`, trace `add`, `inspect`, and `removeBatch` with the IDs in test 01. The list owns each batch, the BST points to that same batch, and the queue stores its ID. An expired batch goes into the stack as a separate copy before it is removed.
+3. In `BatchIndex::remove`, explain what the function returns for a leaf, a node with one child, and a node with two children. Then trace `insertionSort` on the three expiry dates in test 02.

@@ -1,123 +1,195 @@
 #include "Structures.h"
 
-void Stack::push(const Batch& item) {
-    auto node = std::make_unique<ChainNode<Batch>>(item);
-    node->next = std::move(head);
-    head = std::move(node);
+Stack::~Stack() {
+    while (pop()) {}
+}
+
+void Stack::push(const Batch& batch) {
+    head = new Node{batch, head};
     ++count;
 }
 
 bool Stack::pop() {
     if (isEmpty()) return false;
-    auto removed = std::move(head);
-    head = std::move(removed->next);
+    Node* removed = head;
+    head = head->next;
+    delete removed;
     --count;
     return true;
 }
 
 const Batch* Stack::top() const {
-    return head ? &head->value : nullptr;
+    return head ? &head->batch : nullptr;
+}
+
+Queue::~Queue() {
+    while (dequeue()) {}
 }
 
 void Queue::enqueue(int id) {
-    auto node = std::make_unique<ChainNode<int>>(id);
-    auto* newTail = node.get();
-    if (tail) tail->next = std::move(node);
-    else head = std::move(node);
-    tail = newTail;
+    Node* node = new Node{id, nullptr};
+    if (isEmpty()) {
+        head = node;
+    } else {
+        tail->next = node;
+    }
+    tail = node;
     ++count;
 }
 
 bool Queue::dequeue() {
     if (isEmpty()) return false;
-    auto removed = std::move(head);
-    head = std::move(removed->next);
-    if (!head) tail = nullptr;
+    Node* removed = head;
+    head = head->next;
+    if (isEmpty()) tail = nullptr;
+    delete removed;
     --count;
     return true;
 }
 
 const int* Queue::front() const {
-    return head ? &head->value : nullptr;
+    return head ? &head->id : nullptr;
 }
 
 bool Queue::cancel(int id) {
-    auto* link = &head;
-    ChainNode<int>* previous = nullptr;
-    while (*link && (*link)->value != id) {
-        previous = link->get();
-        link = &(*link)->next;
+    if (isEmpty()) return false;
+    if (head->id == id) return dequeue();
+
+    Node* previous = head;
+    while (previous->next && previous->next->id != id) {
+        previous = previous->next;
     }
-    if (!*link) return false;
-    auto removed = std::move(*link);
-    if (removed.get() == tail) tail = previous;
-    *link = std::move(removed->next);
+    Node* removed = previous->next;
+    if (!removed) return false;
+    previous->next = removed->next;
+    if (removed == tail) tail = previous;
+    delete removed;
     --count;
     return true;
 }
 
-Batch& BatchList::insert(Batch item) {
-    auto node = std::make_unique<ChainNode<Batch>>(std::move(item));
-    node->next = std::move(head);
-    head = std::move(node);
+BatchList::~BatchList() {
+    while (head) {
+        Node* removed = head;
+        head = head->next;
+        delete removed;
+    }
+}
+
+Batch& BatchList::insert(const Batch& batch) {
+    head = new Node{batch, head};
     ++count;
-    return head->value;
+    return head->batch;
 }
 
 bool BatchList::erase(int id) {
-    auto* link = &head;
-    while (*link && (*link)->value.id != id) link = &(*link)->next;
-    if (!*link) return false;
-    auto removed = std::move(*link);
-    *link = std::move(removed->next);
+    Node* previous = nullptr;
+    Node* current = head;
+    while (current && current->batch.id != id) {
+        previous = current;
+        current = current->next;
+    }
+    if (!current) return false;
+    if (previous) {
+        previous->next = current->next;
+    } else {
+        head = current->next;
+    }
+    delete current;
     --count;
     return true;
 }
 
 const Batch* BatchList::search(int id) const {
-    for (const auto* node = head.get(); node; node = node->next.get()) {
-        if (node->value.id == id) return &node->value;
+    for (Node* node = head; node; node = node->next) {
+        if (node->batch.id == id) return &node->batch;
     }
     return nullptr;
 }
 
-bool BatchIndex::insert(Batch& batch) {
-    auto* link = &root;
-    while (*link) {
-        int key = (*link)->batch->id;
-        if (batch.id == key) return false;
-        link = batch.id < key ? &(*link)->left : &(*link)->right;
+std::vector<const Batch*> BatchList::records() const {
+    std::vector<const Batch*> result;
+    result.reserve(count);
+    for (Node* node = head; node; node = node->next) {
+        result.push_back(&node->batch);
     }
-    *link = std::make_unique<Node>(batch);
+    return result;
+}
+
+BatchIndex::~BatchIndex() {
+    clear(root);
+}
+
+void BatchIndex::clear(Node* node) {
+    if (!node) return;
+    clear(node->left);
+    clear(node->right);
+    delete node;
+}
+
+bool BatchIndex::insert(Batch& batch) {
+    Node* parent = nullptr;
+    Node* current = root;
+    while (current) {
+        if (batch.id == current->batch->id) return false;
+        parent = current;
+        current = batch.id < current->batch->id ? current->left : current->right;
+    }
+    Node* node = new Node{&batch};
+    if (!parent) {
+        root = node;
+    } else if (batch.id < parent->batch->id) {
+        parent->left = node;
+    } else {
+        parent->right = node;
+    }
     return true;
 }
 
 Batch* BatchIndex::search(int id) const {
-    auto* node = root.get();
+    Node* node = root;
     while (node) {
-        int key = node->batch->id;
-        if (id == key) return node->batch;
-        node = id < key ? node->left.get() : node->right.get();
+        if (id == node->batch->id) return node->batch;
+        node = id < node->batch->id ? node->left : node->right;
     }
     return nullptr;
 }
 
-bool BatchIndex::erase(int id) {
-    auto* link = &root;
-    while (*link && (*link)->batch->id != id) {
-        link = id < (*link)->batch->id ? &(*link)->left : &(*link)->right;
-    }
-    if (!*link) return false;
+void BatchIndex::erase(int id) {
+    root = remove(root, id);
+}
 
-    if ((*link)->left && (*link)->right) {
-        // Replace the reference with the next key, then unlink its old node.
-        auto* successor = &(*link)->right;
-        while ((*successor)->left) successor = &(*successor)->left;
-        (*link)->batch = (*successor)->batch;
-        link = successor;
+BatchIndex::Node* BatchIndex::remove(Node* node, int id) {
+    if (!node) return nullptr;
+    if (id < node->batch->id) {
+        node->left = remove(node->left, id);
+    } else if (id > node->batch->id) {
+        node->right = remove(node->right, id);
+    } else if (!node->left || !node->right) {
+        // A leaf returns nullptr. A one-child node returns that child.
+        Node* child = node->left ? node->left : node->right;
+        delete node;
+        return child;
+    } else {
+        // With two children, replace this key with the smallest key on the right.
+        Node* successor = node->right;
+        while (successor->left) successor = successor->left;
+        node->batch = successor->batch;
+        node->right = remove(node->right, successor->batch->id);
     }
+    return node;
+}
 
-    auto removed = std::move(*link);
-    *link = removed->left ? std::move(removed->left) : std::move(removed->right);
-    return true;
+void BatchIndex::collect(const Node* node, bool preorder, std::vector<const Batch*>& result) {
+    if (!node) return;
+    if (preorder) result.push_back(node->batch);
+    collect(node->left, preorder, result);
+    if (!preorder) result.push_back(node->batch);
+    collect(node->right, preorder, result);
+}
+
+std::vector<const Batch*> BatchIndex::records(bool preorder) const {
+    std::vector<const Batch*> result;
+    collect(root, preorder, result);
+    return result;
 }

@@ -1,8 +1,9 @@
 #include "Structures.h"
 
-#include <charconv>
+#include <sstream>
 #include <iostream>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -19,9 +20,9 @@ std::string readLine(std::string_view prompt) {
 }
 
 bool parseNumber(std::string_view text, int& result) {
-    const auto* end = text.data() + text.size();
-    const auto parsed = std::from_chars(text.data(), end, result);
-    return parsed.ec == std::errc{} && parsed.ptr == end;
+    if (text.empty() || text.front() == '+') return false;
+    std::istringstream input{std::string(text)};
+    return (input >> result) && input.peek() == std::char_traits<char>::eof();
 }
 
 int positiveNumber(std::string_view prompt) {
@@ -38,10 +39,9 @@ bool validDate(std::string_view text) {
         if (i == 4 || i == 7) continue;
         if (text[i] < '0' || text[i] > '9') return false;
     }
-    int year, month, day;
-    parseNumber(text.substr(0, 4), year);
-    parseNumber(text.substr(5, 2), month);
-    parseNumber(text.substr(8, 2), day);
+    const int year = std::stoi(std::string(text.substr(0, 4)));
+    const int month = std::stoi(std::string(text.substr(5, 2)));
+    const int day = std::stoi(std::string(text.substr(8, 2)));
     constexpr int monthDays[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
     if (year < 1 || month < 1 || month > 12 || day < 1) return false;
     const bool leapYear = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
@@ -192,29 +192,21 @@ class Application {
             std::cout << "Stock is empty.\n";
             return;
         }
-        switch (choice) {
-            case 5:
-                std::cout << "Stock list:\n";
-                stock.traverse(printBatch);
-                break;
-            case 11:
-                std::cout << "ID inorder:\n";
-                index.inorder(printBatch);
-                break;
-            case 12:
-                std::cout << "ID preorder:\n";
-                index.preorder(printBatch);
-                break;
-            case 13: {
-                std::vector<const Batch*> batches;
-                batches.reserve(stock.size());
-                stock.traverse([&batches](const Batch& batch) { batches.push_back(&batch); });
+        std::vector<const Batch*> batches;
+        if (choice == 11 || choice == 12) {
+            const bool preorder = choice == 12;
+            std::cout << (preorder ? "ID preorder:\n" : "ID inorder:\n");
+            batches = index.records(preorder);
+        } else {
+            batches = stock.records();
+            if (choice == 13) {
                 insertionSort(batches);
                 std::cout << "Stock by expiry (insertion sort):\n";
-                for (const auto* batch : batches) printBatch(*batch);
-                break;
+            } else {
+                std::cout << "Stock list:\n";
             }
         }
+        for (const Batch* batch : batches) printBatch(*batch);
     }
 
     void counts() const {

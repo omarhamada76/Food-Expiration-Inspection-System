@@ -1,10 +1,8 @@
 #ifndef STRUCTURES_H
 #define STRUCTURES_H
 
-#include <cstddef>
-#include <memory>
 #include <string>
-#include <utility>
+#include <vector>
 
 struct Batch {
     int id;
@@ -14,85 +12,93 @@ struct Batch {
     std::string status = "Unscheduled";
 };
 
-template <typename T>
-struct ChainNode {
-    T value;
-    std::unique_ptr<ChainNode> next;
-    explicit ChainNode(T item) : value(std::move(item)) {}
-};
-
 class Stack {
-    std::unique_ptr<ChainNode<Batch>> head;
-    std::size_t count = 0;
+    struct Node {
+        Batch batch;
+        Node* next;
+    };
+    Node* head = nullptr;
+    int count = 0;
 
 public:
-    void push(const Batch& item);
+    Stack() = default;
+    Stack(const Stack&) = delete;
+    Stack& operator=(const Stack&) = delete;
+    ~Stack();
+
+    void push(const Batch& batch);
     bool pop();
     const Batch* top() const;
-    bool isEmpty() const { return count == 0; }
-    std::size_t size() const { return count; }
+    bool isEmpty() const { return head == nullptr; }
+    int size() const { return count; }
 };
 
 class Queue {
-    std::unique_ptr<ChainNode<int>> head;
-    ChainNode<int>* tail = nullptr;
-    std::size_t count = 0;
+    struct Node {
+        int id;
+        Node* next;
+    };
+    Node* head = nullptr;
+    Node* tail = nullptr;
+    int count = 0;
 
 public:
+    Queue() = default;
+    Queue(const Queue&) = delete;
+    Queue& operator=(const Queue&) = delete;
+    ~Queue();
+
     void enqueue(int id);
     bool dequeue();
     const int* front() const;
     bool cancel(int id);
-    bool isEmpty() const { return count == 0; }
-    std::size_t size() const { return count; }
+    bool isEmpty() const { return head == nullptr; }
+    int size() const { return count; }
 };
 
 class BatchList {
-    std::unique_ptr<ChainNode<Batch>> head;
-    std::size_t count = 0;
+    struct Node {
+        Batch batch;
+        Node* next;
+    };
+    Node* head = nullptr;
+    int count = 0;
 
 public:
-    Batch& insert(Batch item);
+    BatchList() = default;
+    BatchList(const BatchList&) = delete;
+    BatchList& operator=(const BatchList&) = delete;
+    ~BatchList();
+
+    Batch& insert(const Batch& batch);
     bool erase(int id);
     const Batch* search(int id) const;
-    std::size_t size() const { return count; }
-
-    template <typename Visit>
-    void traverse(Visit visit) const {
-        for (const auto* node = head.get(); node; node = node->next.get()) {
-            visit(node->value);
-        }
-    }
+    std::vector<const Batch*> records() const;
+    int size() const { return count; }
 };
 
 class BatchIndex {
     struct Node {
         Batch* batch;
-        std::unique_ptr<Node> left;
-        std::unique_ptr<Node> right;
-        explicit Node(Batch& value) : batch(&value) {}
+        Node* left = nullptr;
+        Node* right = nullptr;
     };
-    std::unique_ptr<Node> root;
+    Node* root = nullptr;
 
-    template <typename Visit>
-    static void traverse(const Node* node, bool preorder, const Visit& visit) {
-        if (!node) return;
-        if (preorder) visit(*node->batch);
-        traverse(node->left.get(), preorder, visit);
-        if (!preorder) visit(*node->batch);
-        traverse(node->right.get(), preorder, visit);
-    }
+    static void clear(Node* node);
+    static Node* remove(Node* node, int id);
+    static void collect(const Node* node, bool preorder, std::vector<const Batch*>& result);
 
 public:
+    BatchIndex() = default;
+    BatchIndex(const BatchIndex&) = delete;
+    BatchIndex& operator=(const BatchIndex&) = delete;
+    ~BatchIndex();
+
     bool insert(Batch& batch);
-    bool erase(int id);
+    void erase(int id);
     Batch* search(int id) const;
-
-    template <typename Visit>
-    void inorder(Visit visit) const { traverse(root.get(), false, visit); }
-
-    template <typename Visit>
-    void preorder(Visit visit) const { traverse(root.get(), true, visit); }
+    std::vector<const Batch*> records(bool preorder) const;
 };
 
 #endif
