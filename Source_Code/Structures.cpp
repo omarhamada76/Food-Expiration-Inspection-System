@@ -1,7 +1,17 @@
 #include "Structures.h"
 
+#include <iostream>
+
+void printBatch(const Batch& batch) {
+    std::cout << '#' << batch.id << " | " << batch.name << " | qty "
+              << batch.quantity << " | expiry " << batch.expiry
+              << " | " << batch.status << '\n';
+}
+
 Stack::~Stack() {
-    while (pop()) {}
+    while (!isEmpty()) {
+        pop();
+    }
 }
 
 void Stack::push(const Batch& batch) {
@@ -12,7 +22,9 @@ void Stack::push(const Batch& batch) {
 }
 
 bool Stack::pop() {
-    if (isEmpty()) return false;
+    if (isEmpty()) {
+        return false;
+    }
     Node* removed = topNode;
     topNode = topNode->next;
     delete removed;
@@ -21,11 +33,16 @@ bool Stack::pop() {
 }
 
 const Batch* Stack::top() const {
-    return topNode ? &topNode->batch : nullptr;
+    if (isEmpty()) {
+        return nullptr;
+    }
+    return &topNode->batch;
 }
 
 Queue::~Queue() {
-    while (dequeue()) {}
+    while (!isEmpty()) {
+        dequeue();
+    }
 }
 
 void Queue::enqueue(int id) {
@@ -40,31 +57,46 @@ void Queue::enqueue(int id) {
 }
 
 bool Queue::dequeue() {
-    if (isEmpty()) return false;
+    if (isEmpty()) {
+        return false;
+    }
     Node* removed = frontNode;
     frontNode = frontNode->next;
-    if (isEmpty()) rearNode = nullptr;
+    if (isEmpty()) {
+        rearNode = nullptr;
+    }
     delete removed;
     --count;
     return true;
 }
 
 const int* Queue::front() const {
-    return frontNode ? &frontNode->id : nullptr;
+    if (isEmpty()) {
+        return nullptr;
+    }
+    return &frontNode->id;
 }
 
 bool Queue::cancel(int id) {
-    if (isEmpty()) return false;
-    if (frontNode->id == id) return dequeue();
+    if (isEmpty()) {
+        return false;
+    }
+    if (frontNode->id == id) {
+        return dequeue();
+    }
 
     Node* previous = frontNode;
     while (previous->next && previous->next->id != id) {
         previous = previous->next;
     }
     Node* removed = previous->next;
-    if (!removed) return false;
+    if (!removed) {
+        return false;
+    }
     previous->next = removed->next;
-    if (removed == rearNode) rearNode = previous;
+    if (removed == rearNode) {
+        rearNode = previous;
+    }
     delete removed;
     --count;
     return true;
@@ -93,7 +125,9 @@ bool BatchList::erase(int id) {
         previous = current;
         current = current->next;
     }
-    if (!current) return false;
+    if (!current) {
+        return false;
+    }
     if (previous) {
         previous->next = current->next;
     } else {
@@ -106,21 +140,24 @@ bool BatchList::erase(int id) {
 
 const Batch* BatchList::search(int id) const {
     for (Node* node = head; node; node = node->next) {
-        if (node->batch.id == id) return &node->batch;
+        if (node->batch.id == id) {
+            return &node->batch;
+        }
     }
     return nullptr;
 }
 
-void BatchList::traverse(void visit(const Batch&)) const {
+void BatchList::printList() const {
     for (Node* node = head; node; node = node->next) {
-        visit(node->batch);
+        printBatch(node->batch);
     }
 }
 
 void BatchList::copyTo(const Batch* records[]) const {
     int i = 0;
     for (Node* node = head; node; node = node->next) {
-        records[i++] = &node->batch;
+        records[i] = &node->batch;
+        i++;
     }
 }
 
@@ -129,7 +166,9 @@ BatchIndex::~BatchIndex() {
 }
 
 void BatchIndex::clear(Node* node) {
-    if (!node) return;
+    if (!node) {
+        return;
+    }
     clear(node->left);
     clear(node->right);
     delete node;
@@ -160,9 +199,15 @@ Batch* BatchIndex::search(int id) const {
 }
 
 Batch* BatchIndex::search(const Node* node, int id) {
-    if (!node) return nullptr;
-    if (id == node->batch->id) return node->batch;
-    if (id < node->batch->id) return search(node->left, id);
+    if (!node) {
+        return nullptr;
+    }
+    if (id == node->batch->id) {
+        return node->batch;
+    }
+    if (id < node->batch->id) {
+        return search(node->left, id);
+    }
     return search(node->right, id);
 }
 
@@ -171,44 +216,53 @@ void BatchIndex::erase(int id) {
 }
 
 BatchIndex::Node* BatchIndex::remove(Node* node, int id) {
-    if (!node) return nullptr;
+    if (!node) {
+        return nullptr;
+    }
     if (id < node->batch->id) {
         node->left = remove(node->left, id);
     } else if (id > node->batch->id) {
         node->right = remove(node->right, id);
     } else if (!node->left || !node->right) {
-        // A leaf returns nullptr. A one-child node returns that child.
-        Node* child = node->left ? node->left : node->right;
+        Node* child = node->left;
+        if (child == nullptr) {
+            child = node->right;
+        }
         delete node;
         return child;
     } else {
-        // With two children, replace this key with the smallest key on the right.
         Node* successor = node->right;
-        while (successor->left) successor = successor->left;
+        while (successor->left) {
+            successor = successor->left;
+        }
         node->batch = successor->batch;
         node->right = remove(node->right, successor->batch->id);
     }
     return node;
 }
 
-void BatchIndex::inorder(void visit(const Batch&)) const {
-    inorder(root, visit);
+void BatchIndex::printInorder() const {
+    printInorder(root);
 }
 
-void BatchIndex::inorder(const Node* node, void visit(const Batch&)) {
-    if (!node) return;
-    inorder(node->left, visit);
-    visit(*node->batch);
-    inorder(node->right, visit);
+void BatchIndex::printInorder(const Node* node) {
+    if (!node) {
+        return;
+    }
+    printInorder(node->left);
+    printBatch(*node->batch);
+    printInorder(node->right);
 }
 
-void BatchIndex::preorder(void visit(const Batch&)) const {
-    preorder(root, visit);
+void BatchIndex::printPreorder() const {
+    printPreorder(root);
 }
 
-void BatchIndex::preorder(const Node* node, void visit(const Batch&)) {
-    if (!node) return;
-    visit(*node->batch);
-    preorder(node->left, visit);
-    preorder(node->right, visit);
+void BatchIndex::printPreorder(const Node* node) {
+    if (!node) {
+        return;
+    }
+    printBatch(*node->batch);
+    printPreorder(node->left);
+    printPreorder(node->right);
 }

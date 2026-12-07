@@ -11,6 +11,8 @@ struct Batch {
     std::string status = "Unscheduled";
 };
 
+void printBatch(const Batch& batch);
+
 class Stack {
     struct Node {
         Batch batch;
@@ -72,7 +74,7 @@ public:
     Batch& insert(const Batch& batch);
     bool erase(int id);
     const Batch* search(int id) const;
-    void traverse(void visit(const Batch&)) const;
+    void printList() const;
     void copyTo(const Batch* records[]) const;
     int size() const { return count; }
 };
@@ -89,8 +91,8 @@ class BatchIndex {
     static Node* remove(Node* node, int id);
     static Node* insert(Node* node, Batch& batch, bool& inserted);
     static Batch* search(const Node* node, int id);
-    static void inorder(const Node* node, void visit(const Batch&));
-    static void preorder(const Node* node, void visit(const Batch&));
+    static void printInorder(const Node* node);
+    static void printPreorder(const Node* node);
 
 public:
     BatchIndex() = default;
@@ -101,8 +103,8 @@ public:
     bool insert(Batch& batch);
     void erase(int id);
     Batch* search(int id) const;
-    void inorder(void visit(const Batch&)) const;
-    void preorder(void visit(const Batch&)) const;
+    void printInorder() const;
+    void printPreorder() const;
 };
 
 #endif

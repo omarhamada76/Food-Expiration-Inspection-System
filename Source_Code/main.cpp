@@ -1,74 +1,104 @@
 #include "Structures.h"
 
-#include <sstream>
 #include <iostream>
-#include <string_view>
-#include <utility>
+#include <sstream>
 
 namespace {
 
-struct InputClosed {};
-
-std::string readLine(std::string_view prompt) {
+std::string readLine(const std::string& prompt) {
     std::cout << prompt << std::flush;
     std::string line;
-    if (!std::getline(std::cin, line)) throw InputClosed{};
-    const auto first = line.find_first_not_of(" \t\r");
-    if (first == std::string::npos) return {};
-    return line.substr(first, line.find_last_not_of(" \t\r") - first + 1);
+    if (!std::getline(std::cin, line)) {
+        return "";
+    }
+    const std::string::size_type first = line.find_first_not_of(" \t\r");
+    if (first == std::string::npos) {
+        return "";
+    }
+    const std::string::size_type last = line.find_last_not_of(" \t\r");
+    return line.substr(first, last - first + 1);
 }
 
-bool parseNumber(std::string_view text, int& result) {
-    if (text.empty() || text.front() == '+') return false;
-    std::istringstream input{std::string(text)};
-    return (input >> result) && input.peek() == std::char_traits<char>::eof();
+bool parseNumber(const std::string& text, int& result) {
+    if (text.empty() || text.front() == '+') {
+        return false;
+    }
+    std::istringstream input(text);
+    if (!(input >> result)) {
+        return false;
+    }
+    return input.eof();
 }
 
-int positiveNumber(std::string_view prompt) {
+int positiveNumber(const std::string& prompt) {
     while (true) {
+        std::string line = readLine(prompt);
+        if (!std::cin) {
+            return 0;
+        }
         int value = 0;
-        if (parseNumber(readLine(prompt), value) && value > 0) return value;
+        if (parseNumber(line, value) && value > 0) {
+            return value;
+        }
         std::cout << "Enter a positive whole number.\n";
     }
 }
 
-bool validDate(std::string_view text) {
-    if (text.size() != 10 || text[4] != '-' || text[7] != '-') return false;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        if (i == 4 || i == 7) continue;
-        if (text[i] < '0' || text[i] > '9') return false;
+bool validDate(const std::string& text) {
+    if (text.size() != 10 || text[4] != '-' || text[7] != '-') {
+        return false;
     }
-    const int year = std::stoi(std::string(text.substr(0, 4)));
-    const int month = std::stoi(std::string(text.substr(5, 2)));
-    const int day = std::stoi(std::string(text.substr(8, 2)));
-    constexpr int monthDays[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-    if (year < 1 || month < 1 || month > 12 || day < 1) return false;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        if (i == 4 || i == 7) {
+            continue;
+        }
+        if (text[i] < '0' || text[i] > '9') {
+            return false;
+        }
+    }
+    const int year = std::stoi(text.substr(0, 4));
+    const int month = std::stoi(text.substr(5, 2));
+    const int day = std::stoi(text.substr(8, 2));
+    const int monthDays[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (year < 1 || month < 1 || month > 12 || day < 1) {
+        return false;
+    }
     const bool leapYear = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
-    return day <= monthDays[month - 1] + (month == 2 && leapYear);
+    int days = monthDays[month - 1];
+    if (month == 2 && leapYear) {
+        days++;
+    }
+    return day <= days;
 }
 
-std::string readDate(std::string_view prompt) {
+std::string readDate(const std::string& prompt) {
     while (true) {
-        auto date = readLine(prompt);
-        if (validDate(date)) return date;
+        std::string date = readLine(prompt);
+        if (!std::cin || validDate(date)) {
+            return date;
+        }
         std::cout << "Enter a valid date (YYYY-MM-DD).\n";
     }
 }
 
-Batch readBatch(int id) {
-    std::string name;
-    do {
-        name = readLine("Food name: ");
-        if (name.empty()) std::cout << "Food name is required.\n";
-    } while (name.empty());
-    const int quantity = positiveNumber("Quantity: ");
-    return {id, std::move(name), quantity, readDate("Expiry date (YYYY-MM-DD): ")};
-}
+bool readBatch(int id, Batch& batch) {
+    batch.id = id;
+    batch.name = readLine("Food name: ");
+    while (std::cin && batch.name.empty()) {
+        std::cout << "Food name is required.\n";
+        batch.name = readLine("Food name: ");
+    }
+    if (!std::cin) {
+        return false;
+    }
 
-void printBatch(const Batch& batch) {
-    std::cout << '#' << batch.id << " | " << batch.name << " | qty "
-              << batch.quantity << " | expiry " << batch.expiry
-              << " | " << batch.status << '\n';
+    batch.quantity = positiveNumber("Quantity: ");
+    if (!std::cin) {
+        return false;
+    }
+
+    batch.expiry = readDate("Expiry date (YYYY-MM-DD): ");
+    return !batch.expiry.empty();
 }
 
 void insertionSort(const Batch* records[], int count) {
@@ -91,8 +121,14 @@ class Application {
     Stack removed;
 
     Batch* findBatch() {
-        auto* batch = index.search(positiveNumber("Batch ID: "));
-        if (!batch) std::cout << "Batch not found.\n";
+        int id = positiveNumber("Batch ID: ");
+        if (!std::cin) {
+            return nullptr;
+        }
+        Batch* batch = index.search(id);
+        if (!batch) {
+            std::cout << "Batch not found.\n";
+        }
         return batch;
     }
 
@@ -102,7 +138,14 @@ class Application {
             std::cout << "Duplicate batch ID.\n";
             return;
         }
-        auto& batch = stock.insert(readBatch(id));
+        if (!std::cin) {
+            return;
+        }
+        Batch newBatch;
+        if (!readBatch(id, newBatch)) {
+            return;
+        }
+        Batch& batch = stock.insert(newBatch);
         try {
             index.insert(batch);
         } catch (...) {
@@ -113,29 +156,48 @@ class Application {
     }
 
     void update() {
-        auto* batch = findBatch();
-        if (!batch) return;
-        auto replacement = readBatch(batch->id);
-        if (batch->status == "Pending") replacement.status = "Pending";
-        *batch = std::move(replacement);
+        Batch* batch = findBatch();
+        if (!batch) {
+            return;
+        }
+        Batch replacement;
+        if (!readBatch(batch->id, replacement)) {
+            return;
+        }
+        if (batch->status == "Pending") {
+            replacement.status = "Pending";
+        }
+        batch->name.swap(replacement.name);
+        batch->expiry.swap(replacement.expiry);
+        batch->status.swap(replacement.status);
+        batch->quantity = replacement.quantity;
         std::cout << "Updated #" << batch->id << ".\n";
     }
 
     void removeBatch(const Batch& batch, bool fromInspection) {
         const int id = batch.id;
-        auto snapshot = batch;
-        snapshot.status = fromInspection ? "Expired" : "Manually removed";
+        Batch snapshot = batch;
+        if (fromInspection) {
+            snapshot.status = "Expired";
+        } else {
+            snapshot.status = "Manually removed";
+        }
         removed.push(snapshot);
-        if (fromInspection) waiting.dequeue();
-        else if (batch.status == "Pending") waiting.cancel(id);
+        if (fromInspection) {
+            waiting.dequeue();
+        } else if (batch.status == "Pending") {
+            waiting.cancel(id);
+        }
         index.erase(id);
         stock.erase(id);
         std::cout << "Removed #" << id << " and recorded it in removal history.\n";
     }
 
     void enqueue() {
-        auto* batch = findBatch();
-        if (!batch) return;
+        Batch* batch = findBatch();
+        if (!batch) {
+            return;
+        }
         if (batch->status == "Pending") {
             std::cout << "Batch already queued.\n";
             return;
@@ -152,7 +214,9 @@ class Application {
             return;
         }
         std::cout << "Next for inspection: ";
-        printBatch(*index.search(*waiting.front()));
+        int id = *waiting.front();
+        const Batch* batch = index.search(id);
+        printBatch(*batch);
     }
 
     void inspect() {
@@ -160,8 +224,12 @@ class Application {
             std::cout << "Inspection queue is empty.\n";
             return;
         }
-        auto& batch = *index.search(*waiting.front());
-        const auto date = readDate("Inspection date (YYYY-MM-DD): ");
+        int id = *waiting.front();
+        Batch& batch = *index.search(id);
+        const std::string date = readDate("Inspection date (YYYY-MM-DD): ");
+        if (!std::cin) {
+            return;
+        }
         if (batch.expiry < date) {
             std::cout << "Inspection: expired.\n";
             removeBatch(batch, true);
@@ -192,21 +260,23 @@ class Application {
         }
         if (choice == 11) {
             std::cout << "ID inorder:\n";
-            index.inorder(printBatch);
+            index.printInorder();
         } else if (choice == 12) {
             std::cout << "ID preorder:\n";
-            index.preorder(printBatch);
+            index.printPreorder();
         } else if (choice == 13) {
             const int count = stock.size();
             const Batch** records = new const Batch*[count];
             stock.copyTo(records);
             insertionSort(records, count);
             std::cout << "Stock by expiry (insertion sort):\n";
-            for (int i = 0; i < count; ++i) printBatch(*records[i]);
+            for (int i = 0; i < count; ++i) {
+                printBatch(*records[i]);
+            }
             delete[] records;
         } else {
             std::cout << "Stock list:\n";
-            stock.traverse(printBatch);
+            stock.printList();
         }
     }
 
@@ -225,41 +295,90 @@ public:
                   << "13 Sort by expiry   14 Counts             15 Search list by ID\n"
                   << " 0 Exit\n";
 
-        while (true) {
+        while (std::cin) {
+            std::string line = readLine("Choice: ");
+            if (!std::cin) {
+                break;
+            }
             int choice = -1;
-            if (!parseNumber(readLine("Choice: "), choice)) choice = -1;
+            if (!parseNumber(line, choice)) {
+                choice = -1;
+            }
             switch (choice) {
-                case 0: std::cout << "Goodbye.\n"; return;
-                case 1: add(); break;
-                case 2: update(); break;
-                case 3: if (auto* batch = findBatch()) removeBatch(*batch, false); break;
-                case 4: if (const auto* batch = findBatch()) printBatch(*batch); break;
-                case 5: case 11: case 12: case 13: display(choice); break;
-                case 6: enqueue(); break;
-                case 7: showNext(); break;
-                case 8: inspect(); break;
-                case 9: history(false); break;
-                case 10: history(true); break;
-                case 14: counts(); break;
-                case 15: {
-                    const int id = positiveNumber("Batch ID: ");
-                    if (const auto* batch = stock.search(id)) printBatch(*batch);
-                    else std::cout << "Batch not found.\n";
+                case 0:
+                    std::cout << "Goodbye.\n";
+                    return;
+                case 1:
+                    add();
+                    break;
+                case 2:
+                    update();
+                    break;
+                case 3: {
+                    Batch* batch = findBatch();
+                    if (batch != nullptr) {
+                        removeBatch(*batch, false);
+                    }
                     break;
                 }
-                default: std::cout << "Invalid menu choice.\n";
+                case 4: {
+                    const Batch* batch = findBatch();
+                    if (batch != nullptr) {
+                        printBatch(*batch);
+                    }
+                    break;
+                }
+                case 5:
+                case 11:
+                case 12:
+                case 13:
+                    display(choice);
+                    break;
+                case 6:
+                    enqueue();
+                    break;
+                case 7:
+                    showNext();
+                    break;
+                case 8:
+                    inspect();
+                    break;
+                case 9:
+                    history(false);
+                    break;
+                case 10:
+                    history(true);
+                    break;
+                case 14:
+                    counts();
+                    break;
+                case 15: {
+                    const int id = positiveNumber("Batch ID: ");
+                    if (!std::cin) {
+                        break;
+                    }
+                    const Batch* batch = stock.search(id);
+                    if (batch != nullptr) {
+                        printBatch(*batch);
+                    } else {
+                        std::cout << "Batch not found.\n";
+                    }
+                    break;
+                }
+                default:
+                    std::cout << "Invalid menu choice.\n";
             }
         }
     }
 };
 
-}  // namespace
+}
 
 int main() {
-    try {
-        Application app;
-        app.run();
-    } catch (const InputClosed&) {
+    Application app;
+    app.run();
+    if (!std::cin) {
         std::cout << "\nInput closed. Goodbye.\n";
     }
+    return 0;
 }
