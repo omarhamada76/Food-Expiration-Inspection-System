@@ -1,0 +1,8 @@
+Course: CS212 - Data Structures
+Project Title: Food Expiration Inspection System
+Registered Practical Section:
+Team ID / Number:
+Student Name:
+Student University ID:
+Team Members (all full names and university IDs):
+Project URL:

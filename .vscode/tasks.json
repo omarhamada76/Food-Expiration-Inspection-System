@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CS212: Build",
+      "type": "shell",
+      "command": "mkdir -p build && c++ -std=c++17 -Wall -Wextra -Wpedantic Source_Code/Structures.cpp Source_Code/main.cpp -o build/food_inspection",
+      "options": {"cwd": "${workspaceFolder}"},
+      "group": {"kind": "build", "isDefault": true},
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "CS212: Run interactive",
+      "type": "shell",
+      "command": "./build/food_inspection",
+      "options": {"cwd": "${workspaceFolder}"},
+      "dependsOn": "CS212: Build",
+      "problemMatcher": []
+    },
+    {
+      "label": "CS212: Run tests",
+      "type": "shell",
+      "command": "python3 Tests/run_tests.py",
+      "options": {"cwd": "${workspaceFolder}"},
+      "dependsOn": "CS212: Build",
+      "problemMatcher": []
+    }
+  ]
+}
