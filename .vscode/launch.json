@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "CS212: Debug (CodeLLDB)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/food_inspection",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "CS212: Build"
+    }
+  ]
+}

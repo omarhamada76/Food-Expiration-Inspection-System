@@ -24,6 +24,8 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic Source_Code/main.cpp Source_Code/Structu
 python Tests/run_tests.py .\build\food_inspection.exe
 ```
 
+In VS Code on macOS or Linux, run the **CS212: Build** task. The **CS212: Debug (CodeLLDB)** configuration uses the same build and requires the CodeLLDB extension.
+
 In Visual Studio, add the three files in `Source_Code` to an empty C++ project and run with Ctrl+F5. Python 3 is needed only for the test runner.
 
 ## Try an inspection

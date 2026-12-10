@@ -1,6 +1,5 @@
 #include "Structures.h"
 #include <iostream>
-#include <limits>
 using namespace std;
 
 Node* head = NULL;
@@ -38,7 +37,7 @@ bool parseNumber(string text, int& value)
         if (ch < '0' || ch > '9')
             return false;
         int digit = ch - '0';
-        if (value > (numeric_limits<int>::max() - digit) / 10)
+        if (value > (2147483647 - digit) / 10)
             return false;
         value = value * 10 + digit;
     }
