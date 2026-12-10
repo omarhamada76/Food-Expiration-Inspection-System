@@ -8,7 +8,6 @@ QueueNode* front = NULL;
 QueueNode* rear = NULL;
 TreeNode* root = NULL;
 
-// Input and validation
 string readLine(const string& prompt)
 {
     cout << prompt << flush;
@@ -139,7 +138,6 @@ void printBatch(const Batch& b)
          << " | expiry " << b.expiry << " | " << b.status << endl;
 }
 
-// Linked list owns the stock records.
 Node* searchList(int id)
 {
     Node* p = head;
@@ -188,7 +186,6 @@ void deleteList(Node* p)
     delete p;
 }
 
-// Stack stores copies so history survives deletion.
 bool stackEmpty()
 {
     return top == NULL;
@@ -229,7 +226,6 @@ void pop()
     delete temp;
 }
 
-// Queue
 
 bool queueEmpty()
 {
@@ -309,7 +305,6 @@ void removeQueue(int id)
     delete temp;
 }
 
-// BST
 
 Node* searchTree(TreeNode* r, int key)
 {
@@ -394,7 +389,6 @@ void preorder(TreeNode* r)
     preorder(r->right);
 }
 
-// Sort a temporary array without changing the list or the queue.
 void insertionSort(const Batch* arr[], int n)
 {
     for (int i = 1; i < n; i++)
@@ -471,7 +465,6 @@ void removeBatch(Node* p, string reason)
     p->data.status = reason;
     push(p->data);
 
-    // Remove the tree reference before freeing the list node.
     root = delNode(root, id);
     deleteList(p);
     cout << "Removed #" << id << " and recorded it in removal history.\n";
@@ -512,7 +505,6 @@ void inspect(bool viewOnly)
     if (!cin)
         return;
 
-    // Fixed-width dates sort in calendar order. Equality passes.
     if (p->data.expiry < date)
     {
         cout << "Inspection: expired.\n";
