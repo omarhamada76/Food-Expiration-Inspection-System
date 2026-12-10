@@ -40,5 +40,5 @@ A batch passes on its expiry date. Option **10** permanently discards the latest
 - [Source files](Source_Code) define the structures (`Structures.h`), implement the operations (`Structures.cpp`), and dispatch console commands (`main.cpp`).
 - [Test inputs and transcripts](Tests) cover the inspection workflow, validation, pending edits, tree deletion, and queue cancellation. The runner checks output in order and covers interrupted input. [Latest results](Tests/results.txt)
 - [Execution screenshots](Screenshots) include original captures for cases 01–04 and excerpts for the updated report.
-- [Project report (PDF)](Report/CS212_Food_Expiration_Inspection_System_Report.pdf) and [editable report (Word)](Report/CS212_Report.docx)
+- [Project report (PDF)](Report/CS212_Food_Expiration_Inspection_System_Report.pdf)
 - [Arabic code walkthrough](Report/CS212_Code_Walkthrough_AR.pdf)
