@@ -1,0 +1,22 @@
+CS212 | Food Expiration Inspection System
+ 1 Add batch         2 Update batch        3 Remove batch
+ 4 Search by ID      5 Show stock          6 Queue for inspection
+ 7 View queue front  8 Inspect next        9 View latest removal
+10 Acknowledge      11 ID inorder         12 ID preorder
+13 Sort by expiry   14 Counts             15 Search list by ID
+ 0 Exit
+Choice: New batch ID: Food name: Quantity: Expiry date (YYYY-MM-DD): Added #1.
+Choice: New batch ID: Food name: Quantity: Expiry date (YYYY-MM-DD): Added #2.
+Choice: New batch ID: Food name: Quantity: Expiry date (YYYY-MM-DD): Added #3.
+Choice: Batch ID: Queued #1.
+Choice: Batch ID: Queued #2.
+Choice: Batch ID: Queued #3.
+Choice: Batch ID: Removed #2 and recorded it in removal history.
+Choice: Inspection date (YYYY-MM-DD): Inspection: #1 passed and remains in stock.
+Choice: Next for inspection: #3 | C | qty 1 | expiry 2027-02-01 | Pending
+Choice: Inspection date (YYYY-MM-DD): Inspection: expired.
+Removed #3 and recorded it in removal history.
+Choice: Batch ID: Queued #1.
+Choice: Next for inspection: #1 | A | qty 1 | expiry 2027-02-01 | Pending
+Choice: Stock: 1 | Queue: 1 | Removal history: 2
+Choice: Goodbye.

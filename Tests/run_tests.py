@@ -5,6 +5,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CASES = {
+    "06_tree": ["ID preorder:\n#60", "#25", "#80", "#65", "Removed #25", "Removed #80",
+                "ID inorder:\n#60", "#65", "Added #50", "Latest removal: #80",
+                "#50 | New", "Stock: 3 | Queue: 0 | Removal history: 3",
+                "CS212 | Food Expiration Inspection System", "Goodbye."],
+    "07_queue": ["Removed #2", "Inspection: #1 passed", "Next for inspection: #3",
+                 "Removed #3", "Queued #1", "Next for inspection: #1",
+                 "Stock: 1 | Queue: 1 | Removal history: 2", "Goodbye."],
+    "05_pending": [
+        "Next for inspection: #9 | Fresh eggs | qty 12 | expiry 2027-04-01 | Pending",
+        "Stock by expiry (insertion sort):\n#3 | Bread", "#9 | Fresh eggs",
+        "Inspection: #9 passed", "Next for inspection: #3", "Removed #9",
+        "#3 | Bread | qty 1 | expiry 2027-04-01 | Pending",
+        "Stock: 1 | Queue: 1 | Removal history: 1", "Goodbye.",
+    ],
     "01_inspection": [
         "Next for inspection: #40", "Inspection: expired.",
         "Removed #40", "Batch not found.", "Inspection: #20 passed",
@@ -45,7 +59,7 @@ def run(binary, script):
 
 def main():
     binary = Path(sys.argv[1] if len(sys.argv) > 1 else "build/food_inspection").resolve()
-    for name, expected in CASES.items():
+    for name, expected in sorted(CASES.items()):
         output = run(binary, (ROOT / f"{name}.in").read_text())
         cursor = 0
         for phrase in expected:

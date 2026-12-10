@@ -20,7 +20,7 @@
     {
       "label": "CS212: Run tests",
       "type": "shell",
-      "command": "python3 Tests/run_tests.py",
+      "command": "python3 Tests/run_tests.py ./build/food_inspection",
       "options": {"cwd": "${workspaceFolder}"},
       "dependsOn": "CS212: Build",
       "problemMatcher": []

@@ -3,7 +3,8 @@
 
 #include <string>
 
-struct Batch {
+struct Batch
+{
     int id;
     std::string name;
     int quantity;
@@ -11,100 +12,81 @@ struct Batch {
     std::string status = "Unscheduled";
 };
 
-void printBatch(const Batch& batch);
-
-class Stack {
-    struct Node {
-        Batch batch;
-        Node* next;
-    };
-    Node* topNode = nullptr;
-    int count = 0;
-
-public:
-    Stack() = default;
-    Stack(const Stack&) = delete;
-    Stack& operator=(const Stack&) = delete;
-    ~Stack();
-
-    void push(const Batch& batch);
-    bool pop();
-    const Batch* top() const;
-    bool isEmpty() const { return topNode == nullptr; }
-    int size() const { return count; }
+struct Node
+{
+    Batch data;
+    Node* next;
 };
 
-class Queue {
-    struct Node {
-        int id;
-        Node* next;
-    };
-    Node* frontNode = nullptr;
-    Node* rearNode = nullptr;
-    int count = 0;
-
-public:
-    Queue() = default;
-    Queue(const Queue&) = delete;
-    Queue& operator=(const Queue&) = delete;
-    ~Queue();
-
-    void enqueue(int id);
-    bool dequeue();
-    const int* front() const;
-    bool cancel(int id);
-    bool isEmpty() const { return frontNode == nullptr; }
-    int size() const { return count; }
+struct QueueNode
+{
+    int id;
+    QueueNode* next;
 };
 
-class BatchList {
-    struct Node {
-        Batch batch;
-        Node* next;
-    };
-    Node* head = nullptr;
-    int count = 0;
+struct TreeNode
+{
+    Node* item;
+    TreeNode* left;
+    TreeNode* right;
 
-public:
-    BatchList() = default;
-    BatchList(const BatchList&) = delete;
-    BatchList& operator=(const BatchList&) = delete;
-    ~BatchList();
-
-    Batch& insert(const Batch& batch);
-    bool erase(int id);
-    const Batch* search(int id) const;
-    void printList() const;
-    void copyTo(const Batch* records[]) const;
-    int size() const { return count; }
+    TreeNode(Node* p)
+    {
+        item = p;
+        left = right = nullptr;
+    }
 };
 
-class BatchIndex {
-    struct Node {
-        Batch* batch;
-        Node* left = nullptr;
-        Node* right = nullptr;
-    };
-    Node* root = nullptr;
 
-    static void clear(Node* node);
-    static Node* remove(Node* node, int id);
-    static Node* insert(Node* node, Batch& batch, bool& inserted);
-    static Batch* search(const Node* node, int id);
-    static void printInorder(const Node* node);
-    static void printPreorder(const Node* node);
+// Input and validation
+std::string readLine(const std::string& prompt);
+bool parseNumber(std::string text, int& value);
+int positiveNumber(const std::string& prompt);
+bool validDate(const std::string& text);
+std::string readDate(const std::string& prompt);
+bool readBatch(int id, Batch& batch);
+void printBatch(const Batch& b);
 
-public:
-    BatchIndex() = default;
-    BatchIndex(const BatchIndex&) = delete;
-    BatchIndex& operator=(const BatchIndex&) = delete;
-    ~BatchIndex();
+// Linked list owns the stock records.
+Node* searchList(int id);
+int stockSize();
+Node* addList(Batch b);
+void deleteList(Node* p);
 
-    bool insert(Batch& batch);
-    void erase(int id);
-    Batch* search(int id) const;
-    void printInorder() const;
-    void printPreorder() const;
-};
+// Stack stores copies so history survives deletion.
+bool stackEmpty();
+int stackSize();
+Node* peek();
+void push(Batch b);
+void pop();
+
+// Queue
+bool queueEmpty();
+int queueSize();
+int getFront();
+void enqueue(int id);
+void dequeue();
+void removeQueue(int id);
+
+// BST
+Node* searchTree(TreeNode* r, int key);
+TreeNode* insert(TreeNode* r, Node* p);
+TreeNode* getSuccessor(TreeNode* curr);
+TreeNode* delNode(TreeNode* r, int x);
+void inorder(TreeNode* r);
+void preorder(TreeNode* r);
+
+// Sort a temporary array without changing the list or the queue.
+void insertionSort(const Batch* arr[], int n);
+Node* findBatch(bool useList = false);
+void addBatch();
+void updateBatch();
+void removeBatch(Node* p, std::string reason);
+void schedule();
+void inspect(bool viewOnly);
+void history(bool acknowledge);
+void display(int choice);
+void clearTree(TreeNode* r);
+void clearAll();
 
 #endif

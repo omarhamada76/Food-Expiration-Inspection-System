@@ -1,268 +1,605 @@
 #include "Structures.h"
-
 #include <iostream>
+#include <limits>
+using namespace std;
 
-void printBatch(const Batch& batch) {
-    std::cout << '#' << batch.id << " | " << batch.name << " | qty "
-              << batch.quantity << " | expiry " << batch.expiry
-              << " | " << batch.status << '\n';
-}
+Node* head = NULL;
+Node* top = NULL;
+QueueNode* front = NULL;
+QueueNode* rear = NULL;
+TreeNode* root = NULL;
 
-Stack::~Stack() {
-    while (!isEmpty()) {
-        pop();
+// Input and validation
+string readLine(const string& prompt)
+{
+    cout << prompt << flush;
+    string line;
+    if (!getline(cin, line))
+    {
+        return "";
     }
+    const string::size_type first = line.find_first_not_of(" \t\r");
+    if (first == string::npos)
+    {
+        return "";
+    }
+    const string::size_type last = line.find_last_not_of(" \t\r");
+    return line.substr(first, last - first + 1);
 }
 
-void Stack::push(const Batch& batch) {
-    Node* newNode = new Node{batch, nullptr};
-    newNode->next = topNode;
-    topNode = newNode;
-    ++count;
-}
-
-bool Stack::pop() {
-    if (isEmpty()) {
+bool parseNumber(string text, int& value)
+{
+    if (text.empty())
         return false;
+
+    value = 0;
+    for (char ch : text)
+    {
+        if (ch < '0' || ch > '9')
+            return false;
+        int digit = ch - '0';
+        if (value > (numeric_limits<int>::max() - digit) / 10)
+            return false;
+        value = value * 10 + digit;
     }
-    Node* removed = topNode;
-    topNode = topNode->next;
-    delete removed;
-    --count;
     return true;
 }
 
-const Batch* Stack::top() const {
-    if (isEmpty()) {
-        return nullptr;
+int positiveNumber(const string& prompt)
+{
+    while (true)
+    {
+        string line = readLine(prompt);
+        if (!cin)
+        {
+            return 0;
+        }
+        int value = 0;
+        if (parseNumber(line, value) && value > 0)
+        {
+            return value;
+        }
+        cout << "Enter a positive whole number.\n";
     }
-    return &topNode->batch;
 }
 
-Queue::~Queue() {
-    while (!isEmpty()) {
-        dequeue();
-    }
-}
-
-void Queue::enqueue(int id) {
-    Node* node = new Node{id, nullptr};
-    if (isEmpty()) {
-        frontNode = node;
-    } else {
-        rearNode->next = node;
-    }
-    rearNode = node;
-    ++count;
-}
-
-bool Queue::dequeue() {
-    if (isEmpty()) {
+bool validDate(const string& text)
+{
+    if (text.size() != 10 || text[4] != '-' || text[7] != '-')
+    {
         return false;
     }
-    Node* removed = frontNode;
-    frontNode = frontNode->next;
-    if (isEmpty()) {
-        rearNode = nullptr;
+    for (size_t i = 0; i < text.size(); ++i)
+    {
+        if (i == 4 || i == 7)
+        {
+            continue;
+        }
+        if (text[i] < '0' || text[i] > '9')
+        {
+            return false;
+        }
     }
-    delete removed;
-    --count;
-    return true;
-}
-
-const int* Queue::front() const {
-    if (isEmpty()) {
-        return nullptr;
-    }
-    return &frontNode->id;
-}
-
-bool Queue::cancel(int id) {
-    if (isEmpty()) {
+    const int year = stoi(text.substr(0, 4));
+    const int month = stoi(text.substr(5, 2));
+    const int day = stoi(text.substr(8, 2));
+    const int monthDays[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (year < 1 || month < 1 || month > 12 || day < 1)
+    {
         return false;
     }
-    if (frontNode->id == id) {
-        return dequeue();
+    const bool leapYear = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+    int days = monthDays[month - 1];
+    if (month == 2 && leapYear)
+    {
+        days++;
     }
-
-    Node* previous = frontNode;
-    while (previous->next && previous->next->id != id) {
-        previous = previous->next;
-    }
-    Node* removed = previous->next;
-    if (!removed) {
-        return false;
-    }
-    previous->next = removed->next;
-    if (removed == rearNode) {
-        rearNode = previous;
-    }
-    delete removed;
-    --count;
-    return true;
+    return day <= days;
 }
 
-BatchList::~BatchList() {
-    while (head) {
-        Node* removed = head;
+string readDate(const string& prompt)
+{
+    while (true)
+    {
+        string date = readLine(prompt);
+        if (!cin || validDate(date))
+        {
+            return date;
+        }
+        cout << "Enter a valid date (YYYY-MM-DD).\n";
+    }
+}
+
+bool readBatch(int id, Batch& batch)
+{
+    batch.id = id;
+    batch.name = readLine("Food name: ");
+    while (cin && batch.name.empty())
+    {
+        cout << "Food name is required.\n";
+        batch.name = readLine("Food name: ");
+    }
+    if (!cin)
+    {
+        return false;
+    }
+
+    batch.quantity = positiveNumber("Quantity: ");
+    if (!cin)
+    {
+        return false;
+    }
+
+    batch.expiry = readDate("Expiry date (YYYY-MM-DD): ");
+    return !batch.expiry.empty();
+}
+
+void printBatch(const Batch& b)
+{
+    cout << "#" << b.id << " | " << b.name << " | qty " << b.quantity
+         << " | expiry " << b.expiry << " | " << b.status << endl;
+}
+
+// Linked list owns the stock records.
+Node* searchList(int id)
+{
+    Node* p = head;
+    while (p != NULL && p->data.id != id)
+        p = p->next;
+    return p;
+}
+
+int stockSize()
+{
+    int count = 0;
+    for (Node* p = head; p != NULL; p = p->next)
+        count++;
+    return count;
+}
+
+Node* addList(Batch b)
+{
+    Node* n = new Node;
+    n->data = b;
+    n->next = NULL;
+
+    if (head == NULL)
+        head = n;
+    else
+    {
+        Node* p = head;
+        while (p->next != NULL)
+            p = p->next;
+        p->next = n;
+    }
+    return n;
+}
+
+void deleteList(Node* p)
+{
+    if (p == head)
         head = head->next;
-        delete removed;
+    else
+    {
+        Node* prev = head;
+        while (prev->next != p)
+            prev = prev->next;
+        prev->next = p->next;
     }
+    delete p;
 }
 
-Batch& BatchList::insert(const Batch& batch) {
-    Node* newNode = new Node{batch, nullptr};
-    newNode->next = head;
-    head = newNode;
-    ++count;
-    return head->batch;
+// Stack stores copies so history survives deletion.
+bool stackEmpty()
+{
+    return top == NULL;
 }
 
-bool BatchList::erase(int id) {
-    Node* previous = nullptr;
-    Node* current = head;
-    while (current && current->batch.id != id) {
-        previous = current;
-        current = current->next;
+int stackSize()
+{
+    int count = 0;
+    Node* p = top;
+    while (p != NULL)
+    {
+        count++;
+        p = p->next;
     }
-    if (!current) {
-        return false;
-    }
-    if (previous) {
-        previous->next = current->next;
-    } else {
-        head = current->next;
-    }
-    delete current;
-    --count;
-    return true;
+    return count;
 }
 
-const Batch* BatchList::search(int id) const {
-    for (Node* node = head; node; node = node->next) {
-        if (node->batch.id == id) {
-            return &node->batch;
-        }
+Node* peek()
+{
+    return top;
+}
+
+void push(Batch b)
+{
+    Node* n = new Node;
+    n->data = b;
+    n->next = top;
+    top = n;
+}
+
+void pop()
+{
+    if (stackEmpty())
+        return;
+
+    Node* temp = top;
+    top = top->next;
+    delete temp;
+}
+
+// Queue
+
+bool queueEmpty()
+{
+    return front == NULL;
+}
+
+int queueSize()
+{
+    int count = 0;
+    QueueNode* p = front;
+    while (p != NULL)
+    {
+        count++;
+        p = p->next;
     }
-    return nullptr;
+    return count;
 }
 
-void BatchList::printList() const {
-    for (Node* node = head; node; node = node->next) {
-        printBatch(node->batch);
-    }
+int getFront()
+{
+    if (queueEmpty())
+        return -1;
+    return front->id;
 }
 
-void BatchList::copyTo(const Batch* records[]) const {
-    int i = 0;
-    for (Node* node = head; node; node = node->next) {
-        records[i] = &node->batch;
-        i++;
-    }
+void enqueue(int id)
+{
+    QueueNode* n = new QueueNode;
+    n->id = id;
+    n->next = NULL;
+
+    if (queueEmpty())
+        front = n;
+    else
+        rear->next = n;
+
+    rear = n;
 }
 
-BatchIndex::~BatchIndex() {
-    clear(root);
+void dequeue()
+{
+    if (queueEmpty())
+        return;
+
+    QueueNode* temp = front;
+    front = front->next;
+    delete temp;
+
+    if (front == NULL)
+        rear = NULL;
 }
 
-void BatchIndex::clear(Node* node) {
-    if (!node) {
+void removeQueue(int id)
+{
+    if (queueEmpty())
+        return;
+
+    if (getFront() == id)
+    {
+        dequeue();
         return;
     }
-    clear(node->left);
-    clear(node->right);
-    delete node;
+
+    QueueNode* p = front;
+    while (p->next != NULL && p->next->id != id)
+        p = p->next;
+
+    if (p->next == NULL)
+        return;
+
+    QueueNode* temp = p->next;
+    p->next = temp->next;
+
+    if (temp == rear)
+        rear = p;
+
+    delete temp;
 }
 
-bool BatchIndex::insert(Batch& batch) {
-    bool inserted = false;
-    root = insert(root, batch, inserted);
-    return inserted;
+// BST
+
+Node* searchTree(TreeNode* r, int key)
+{
+    if (r == NULL)
+        return NULL;
+    if (key == r->item->data.id)
+        return r->item;
+    if (key > r->item->data.id)
+        return searchTree(r->right, key);
+    return searchTree(r->left, key);
 }
 
-BatchIndex::Node* BatchIndex::insert(Node* node, Batch& batch, bool& inserted) {
-    if (!node) {
-        Node* newNode = new Node{&batch};
-        inserted = true;
-        return newNode;
-    }
-    if (batch.id < node->batch->id) {
-        node->left = insert(node->left, batch, inserted);
-    } else if (batch.id > node->batch->id) {
-        node->right = insert(node->right, batch, inserted);
-    }
-    return node;
+TreeNode* insert(TreeNode* r, Node* p)
+{
+    if (r == NULL)
+        return new TreeNode(p);
+
+    if (p->data.id < r->item->data.id)
+        r->left = insert(r->left, p);
+    else if (p->data.id > r->item->data.id)
+        r->right = insert(r->right, p);
+
+    return r;
 }
 
-Batch* BatchIndex::search(int id) const {
-    return search(root, id);
+TreeNode* getSuccessor(TreeNode* curr)
+{
+    curr = curr->right;
+    while (curr->left != NULL)
+        curr = curr->left;
+    return curr;
 }
 
-Batch* BatchIndex::search(const Node* node, int id) {
-    if (!node) {
-        return nullptr;
-    }
-    if (id == node->batch->id) {
-        return node->batch;
-    }
-    if (id < node->batch->id) {
-        return search(node->left, id);
-    }
-    return search(node->right, id);
-}
+TreeNode* delNode(TreeNode* r, int x)
+{
+    if (r == NULL)
+        return NULL;
 
-void BatchIndex::erase(int id) {
-    root = remove(root, id);
-}
-
-BatchIndex::Node* BatchIndex::remove(Node* node, int id) {
-    if (!node) {
-        return nullptr;
-    }
-    if (id < node->batch->id) {
-        node->left = remove(node->left, id);
-    } else if (id > node->batch->id) {
-        node->right = remove(node->right, id);
-    } else if (!node->left || !node->right) {
-        Node* child = node->left;
-        if (child == nullptr) {
-            child = node->right;
+    if (x < r->item->data.id)
+        r->left = delNode(r->left, x);
+    else if (x > r->item->data.id)
+        r->right = delNode(r->right, x);
+    else
+    {
+        if (r->left == NULL)
+        {
+            TreeNode* temp = r->right;
+            delete r;
+            return temp;
         }
-        delete node;
-        return child;
-    } else {
-        Node* successor = node->right;
-        while (successor->left) {
-            successor = successor->left;
+        if (r->right == NULL)
+        {
+            TreeNode* temp = r->left;
+            delete r;
+            return temp;
         }
-        node->batch = successor->batch;
-        node->right = remove(node->right, successor->batch->id);
+
+        TreeNode* succ = getSuccessor(r);
+        r->item = succ->item;
+        r->right = delNode(r->right, succ->item->data.id);
     }
-    return node;
+    return r;
 }
 
-void BatchIndex::printInorder() const {
-    printInorder(root);
+void inorder(TreeNode* r)
+{
+    if (r == NULL)
+        return;
+
+    inorder(r->left);
+    printBatch(r->item->data);
+    inorder(r->right);
 }
 
-void BatchIndex::printInorder(const Node* node) {
-    if (!node) {
+void preorder(TreeNode* r)
+{
+    if (r == NULL)
+        return;
+
+    printBatch(r->item->data);
+    preorder(r->left);
+    preorder(r->right);
+}
+
+// Sort a temporary array without changing the list or the queue.
+void insertionSort(const Batch* arr[], int n)
+{
+    for (int i = 1; i < n; i++)
+    {
+        const Batch* key = arr[i];
+        int j = i - 1;
+        while (j >= 0 && (arr[j]->expiry > key->expiry ||
+               (arr[j]->expiry == key->expiry && arr[j]->id > key->id)))
+        {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+Node* findBatch(bool useList)
+{
+    int id = positiveNumber("Batch ID: ");
+    if (!cin)
+        return NULL;
+
+    Node* p;
+    if (useList)
+        p = searchList(id);
+    else
+        p = searchTree(root, id);
+
+    if (p == NULL)
+        cout << "Batch not found.\n";
+    return p;
+}
+
+void addBatch()
+{
+    int id = positiveNumber("New batch ID: ");
+    if (!cin)
+        return;
+    if (searchTree(root, id) != NULL)
+    {
+        cout << "Duplicate batch ID.\n";
         return;
     }
-    printInorder(node->left);
-    printBatch(*node->batch);
-    printInorder(node->right);
+
+    Batch b;
+    if (!readBatch(id, b))
+        return;
+    Node* p = addList(b);
+    root = insert(root, p);
+    cout << "Added #" << id << ".\n";
 }
 
-void BatchIndex::printPreorder() const {
-    printPreorder(root);
+void updateBatch()
+{
+    Node* p = findBatch();
+    if (p == NULL)
+        return;
+
+    Batch b;
+    if (!readBatch(p->data.id, b))
+        return;
+    if (p->data.status == "Pending")
+        b.status = "Pending";
+    p->data = b;
+    cout << "Updated #" << b.id << ".\n";
 }
 
-void BatchIndex::printPreorder(const Node* node) {
-    if (!node) {
+void removeBatch(Node* p, string reason)
+{
+    int id = p->data.id;
+    if (p->data.status == "Pending")
+        removeQueue(id);
+
+    p->data.status = reason;
+    push(p->data);
+
+    // Remove the tree reference before freeing the list node.
+    root = delNode(root, id);
+    deleteList(p);
+    cout << "Removed #" << id << " and recorded it in removal history.\n";
+}
+
+void schedule()
+{
+    Node* p = findBatch();
+    if (p == NULL)
+        return;
+    if (p->data.status == "Pending")
+    {
+        cout << "Batch already queued.\n";
         return;
     }
-    printBatch(*node->batch);
-    printPreorder(node->left);
-    printPreorder(node->right);
+    enqueue(p->data.id);
+    p->data.status = "Pending";
+    cout << "Queued #" << p->data.id << ".\n";
+}
+
+void inspect(bool viewOnly)
+{
+    if (queueEmpty())
+    {
+        cout << "Inspection queue is empty.\n";
+        return;
+    }
+
+    Node* p = searchTree(root, getFront());
+    if (viewOnly)
+    {
+        cout << "Next for inspection: ";
+        printBatch(p->data);
+        return;
+    }
+
+    string date = readDate("Inspection date (YYYY-MM-DD): ");
+    if (!cin)
+        return;
+
+    // Fixed-width dates sort in calendar order. Equality passes.
+    if (p->data.expiry < date)
+    {
+        cout << "Inspection: expired.\n";
+        removeBatch(p, "Expired");
+    }
+    else
+    {
+        dequeue();
+        p->data.status = "Passed";
+        cout << "Inspection: #" << p->data.id << " passed and remains in stock.\n";
+    }
+}
+
+void history(bool acknowledge)
+{
+    if (stackEmpty())
+    {
+        cout << "Removal history is empty.\n";
+        return;
+    }
+    cout << "Latest removal: ";
+    printBatch(peek()->data);
+    if (acknowledge)
+    {
+        pop();
+        cout << "Removal acknowledged.\n";
+    }
+}
+
+void display(int choice)
+{
+    if (head == NULL)
+    {
+        cout << "Stock is empty.\n";
+        return;
+    }
+
+    if (choice == 5)
+    {
+        cout << "Stock list:\n";
+        for (Node* p = head; p != NULL; p = p->next)
+            printBatch(p->data);
+    }
+    else if (choice == 11)
+    {
+        cout << "ID inorder:\n";
+        inorder(root);
+    }
+    else if (choice == 12)
+    {
+        cout << "ID preorder:\n";
+        preorder(root);
+    }
+    else
+    {
+        int n = stockSize();
+        const Batch** records = new const Batch*[n];
+        int i = 0;
+        for (Node* p = head; p != NULL; p = p->next)
+            records[i++] = &p->data;
+
+        insertionSort(records, n);
+        cout << "Stock by expiry (insertion sort):\n";
+        for (i = 0; i < n; i++)
+            printBatch(*records[i]);
+        delete[] records;
+    }
+}
+
+void clearTree(TreeNode* r)
+{
+    if (r == NULL)
+        return;
+    clearTree(r->left);
+    clearTree(r->right);
+    delete r;
+}
+
+void clearAll()
+{
+    clearTree(root);
+    root = NULL;
+    while (head != NULL)
+        deleteList(head);
+    while (!queueEmpty())
+        dequeue();
+    while (!stackEmpty())
+        pop();
 }

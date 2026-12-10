@@ -1,0 +1,8 @@
+PASS 01_inspection (10 ordered output checks)
+PASS 02_sort_and_index (13 ordered output checks)
+PASS 03_validation (21 ordered output checks)
+PASS 04_history_and_queue (13 ordered output checks)
+PASS 05_pending (9 ordered output checks)
+PASS 06_tree (14 ordered output checks)
+PASS 07_queue (8 ordered output checks)
+PASS end_of_input (interrupted add exits safely)
