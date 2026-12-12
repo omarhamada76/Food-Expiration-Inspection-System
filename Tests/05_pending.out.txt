@@ -1,22 +1,180 @@
-CS212 | Food Expiration Inspection System
- 1 Add batch         2 Update batch        3 Remove batch
- 4 Search by ID      5 Show stock          6 Queue for inspection
- 7 View queue front  8 Inspect next        9 View latest removal
-10 Acknowledge      11 ID inorder         12 ID preorder
-13 Sort by expiry   14 Counts             15 Search list by ID
- 0 Exit
-Choice: New batch ID: Food name: Quantity: Expiry date (YYYY-MM-DD): Added #9.
-Choice: New batch ID: Food name: Quantity: Expiry date (YYYY-MM-DD): Added #3.
-Choice: Batch ID: Queued #9.
-Choice: Batch ID: Queued #3.
-Choice: Batch ID: Food name: Quantity: Expiry date (YYYY-MM-DD): Updated #9.
-Choice: Next for inspection: #9 | Fresh eggs | qty 12 | expiry 2027-04-01 | Pending
-Choice: Stock by expiry (insertion sort):
-#3 | Bread | qty 1 | expiry 2027-04-01 | Pending
-#9 | Fresh eggs | qty 12 | expiry 2027-04-01 | Pending
-Choice: Inspection date (YYYY-MM-DD): Inspection: #9 passed and remains in stock.
-Choice: Next for inspection: #3 | Bread | qty 1 | expiry 2027-04-01 | Pending
-Choice: Batch ID: Removed #9 and recorded it in removal history.
-Choice: Batch ID: #3 | Bread | qty 1 | expiry 2027-04-01 | Pending
-Choice: Stock: 1 | Queue: 1 | Removal history: 1
-Choice: Goodbye.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Enter batch ID to delete: Batch is awaiting inspection. Cannot delete it now.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Enter batch ID to update: Current data:
+ID: 9 | Name: Eggs | Quantity: 5 | Expiry: 20261206
+Enter new food name (one word): Enter new quantity: Enter new expiry date (YYYYMMDD): Batch updated successfully.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Batches awaiting inspection (front to rear):
+ID: 9 | Name: FreshEggs | Quantity: 12 | Expiry: 20270401
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Enter today's date (YYYYMMDD): Inspecting batch:
+ID: 9 | Name: FreshEggs | Quantity: 12 | Expiry: 20270401
+Batch is not expired. It stays in stock.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Enter batch ID to delete: Batch deleted successfully.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: No removed batches.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Batches in stock: 0
+Batches awaiting inspection: 0
+Removed batches: 0
+Stock is empty.
+Inspection queue is empty.
+Removed batches stack is empty.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Exiting program...

@@ -3,84 +3,47 @@
 
 #include <string>
 
-struct Batch
-{
+struct node {
     int id;
     std::string name;
     int quantity;
-    std::string expiry;
-    std::string status = "Unscheduled";
-};
+    int expiryDate;
+    node* next;
 
-struct Node
-{
-    Batch data;
-    Node* next;
-};
-
-struct QueueNode
-{
-    int id;
-    QueueNode* next;
-};
-
-struct TreeNode
-{
-    Node* item;
-    TreeNode* left;
-    TreeNode* right;
-
-    TreeNode(Node* p)
-    {
-        item = p;
-        left = right = nullptr;
+    node(int i, std::string n, int q, int e) {
+        id = i;
+        name = n;
+        quantity = q;
+        expiryDate = e;
+        next = NULL;
     }
 };
 
+struct Node {
+    int id;
+    node* rec;
+    Node *left, *right;
 
-std::string readLine(const std::string& prompt);
-bool parseNumber(std::string text, int& value);
-int positiveNumber(const std::string& prompt);
-bool validDate(const std::string& text);
-std::string readDate(const std::string& prompt);
-bool readBatch(int id, Batch& batch);
-void printBatch(const Batch& b);
+    Node(int i, node* r) {
+        id = i;
+        rec = r;
+        left = right = NULL;
+    }
+};
 
-Node* searchList(int id);
-int stockSize();
-Node* addList(Batch b);
-void deleteList(Node* p);
-
-bool stackEmpty();
-int stackSize();
-Node* peek();
-void push(Batch b);
-void pop();
-
-bool queueEmpty();
-int queueSize();
-int getFront();
-void enqueue(int id);
-void dequeue();
-void removeQueue(int id);
-
-Node* searchTree(TreeNode* r, int key);
-TreeNode* insert(TreeNode* r, Node* p);
-TreeNode* getSuccessor(TreeNode* curr);
-TreeNode* delNode(TreeNode* r, int x);
-void inorder(TreeNode* r);
-void preorder(TreeNode* r);
-
-void insertionSort(const Batch* arr[], int n);
-Node* findBatch(bool useList = false);
+int readNumber();
 void addBatch();
+void displayList();
+void searchBatch();
 void updateBatch();
-void removeBatch(Node* p, std::string reason);
-void schedule();
-void inspect(bool viewOnly);
-void history(bool acknowledge);
-void display(int choice);
-void clearTree(TreeNode* r);
-void clearAll();
+void deleteBatch();
+void sendToInspection();
+void inspectNext();
+void displayQueue();
+void displayStack();
+void undoRemoval();
+void sortByExpiry();
+void showTraversals();
+void showSizes();
 
 #endif

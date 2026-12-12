@@ -1,33 +1,180 @@
-CS212 | Food Expiration Inspection System
- 1 Add batch         2 Update batch        3 Remove batch
- 4 Search by ID      5 Show stock          6 Queue for inspection
- 7 View queue front  8 Inspect next        9 View latest removal
-10 Acknowledge      11 ID inorder         12 ID preorder
-13 Sort by expiry   14 Counts             15 Search list by ID
- 0 Exit
-Choice: New batch ID: Food name: Quantity: Expiry date (YYYY-MM-DD): Added #40.
-Choice: New batch ID: Food name: Quantity: Expiry date (YYYY-MM-DD): Added #20.
-Choice: New batch ID: Food name: Quantity: Expiry date (YYYY-MM-DD): Added #60.
-Choice: ID inorder:
-#20 | Rice | qty 30 | expiry 2026-12-15 | Unscheduled
-#40 | Yogurt | qty 12 | expiry 2026-12-12 | Unscheduled
-#60 | Milk | qty 8 | expiry 2026-12-08 | Unscheduled
-Choice: ID preorder:
-#40 | Yogurt | qty 12 | expiry 2026-12-12 | Unscheduled
-#20 | Rice | qty 30 | expiry 2026-12-15 | Unscheduled
-#60 | Milk | qty 8 | expiry 2026-12-08 | Unscheduled
-Choice: Batch ID: Food name: Quantity: Expiry date (YYYY-MM-DD): Updated #20.
-Choice: Batch ID: #20 | Brown rice | qty 26 | expiry 2026-12-09 | Unscheduled
-Choice: Stock by expiry (insertion sort):
-#60 | Milk | qty 8 | expiry 2026-12-08 | Unscheduled
-#20 | Brown rice | qty 26 | expiry 2026-12-09 | Unscheduled
-#40 | Yogurt | qty 12 | expiry 2026-12-12 | Unscheduled
-Choice: Batch ID: Removed #40 and recorded it in removal history.
-Choice: ID inorder:
-#20 | Brown rice | qty 26 | expiry 2026-12-09 | Unscheduled
-#60 | Milk | qty 8 | expiry 2026-12-08 | Unscheduled
-Choice: ID preorder:
-#60 | Milk | qty 8 | expiry 2026-12-08 | Unscheduled
-#20 | Brown rice | qty 26 | expiry 2026-12-09 | Unscheduled
-Choice: Stock: 2 | Queue: 0 | Removal history: 1
-Choice: Goodbye.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Enter batch ID to update: Current data:
+ID: 20 | Name: Rice | Quantity: 5 | Expiry: 20261206
+Enter new food name (one word): Enter new quantity: Enter new expiry date (YYYYMMDD): Batch updated successfully.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Batches sorted by expiry date (earliest first):
+ID: 20 | Name: BrownRice | Quantity: 26 | Expiry: 20261206
+ID: 60 | Name: Milk | Quantity: 5 | Expiry: 20261206
+ID: 40 | Name: Yogurt | Quantity: 5 | Expiry: 20261208
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Stock batches:
+ID: 40 | Name: Yogurt | Quantity: 5 | Expiry: 20261208
+ID: 20 | Name: BrownRice | Quantity: 26 | Expiry: 20261206
+ID: 60 | Name: Milk | Quantity: 5 | Expiry: 20261206
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Inorder: 20 40 60 
+Preorder: 40 20 60 
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Enter batch ID to delete: Batch deleted successfully.
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Inorder: 20 60 
+Preorder: 60 20 
+
+===== Food Expiration Inspection System =====
+1. Add a batch
+2. Display all batches
+3. Search a batch by ID
+4. Update a batch
+5. Delete a batch
+6. Send a batch to the inspection queue
+7. Inspect the next batch
+8. Display the inspection queue
+9. Display removed batches
+10. Undo the last removal
+11. Sort batches by expiry date
+12. Display BST traversals
+13. Show sizes
+14. Exit
+Enter your choice: Exiting program...

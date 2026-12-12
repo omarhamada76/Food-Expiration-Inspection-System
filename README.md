@@ -2,7 +2,7 @@
 
 CS212 Data Structures, Project 150
 
-This C++17 console application records food batches, schedules FIFO inspections, and keeps a LIFO history of removed batches. It implements a singly linked list, a linked queue and stack, an unbalanced binary search tree, and insertion sort.
+This C++17 console application tracks food batches, processes inspections in FIFO order, and restores expired batches in LIFO order. It uses a singly linked list for stock, a binary search tree for ID lookup, a circular array queue for inspections, and an array-backed stack for expired removals. The expiry view uses bubble sort.
 
 ## Build and run
 
@@ -24,22 +24,22 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic Source_Code/main.cpp Source_Code/Structu
 python Tests/run_tests.py .\build\food_inspection.exe
 ```
 
-In VS Code on macOS or Linux, run the **CS212: Build** task. The **CS212: Debug (CodeLLDB)** configuration uses the same build and requires the CodeLLDB extension.
-
-In Visual Studio, add the three files in `Source_Code` to an empty C++ project and run with Ctrl+F5. Python 3 is needed only for the test runner.
+In VS Code on macOS or Linux, use the **CS212: Build** task. In Visual Studio, add the three files from `Source_Code` to an empty C++ project and run with Ctrl+F5. Python 3 is required for the test runner.
 
 ## Try an inspection
 
-1. Choose **1** and add batch **40**, **Yogurt**, quantity **12**, expiry **2026-12-06**.
-2. Choose **6** and queue batch **40**. Choose **7** to preview the front of the queue.
-3. Choose **8** and enter **2026-12-07**. The program removes the expired batch.
-4. Choose **9** to review the removal, **14** for counts, or **0** to exit.
+1. Choose **1** and add batch **40**, **Yogurt**, quantity **12**, expiry **20261206**.
+2. Choose **6** and queue batch **40**. Choose **8** to display the queue.
+3. Choose **7** and enter **20261207**. The program removes the expired batch from stock and saves it on the removal stack.
+4. Choose **9** to view the removed record, **10** to restore it, **13** to see counts, or **14** to exit.
 
-A batch passes on its expiry date. Option **10** permanently discards the latest removal entry. Option **13** displays batches by expiry and then by ID without changing the inspection queue. Option **15** searches the stock list by ID, while option **4** searches the tree. Enter **?** to redisplay the menu. Stock and history are held in memory for the current session.
+Enter food names as a single word and dates as `YYYYMMDD`. A batch stays in stock if inspected on its expiry date. Use **11** to view batches by expiry and **12** to see inorder and preorder BST traversals. Stock holds up to 100 records. The inspection queue and removal stack each have 10 slots. Data is held in memory for the current session.
 
-## Source, report, and verification
+## Source and verification
 
-- [Source files](Source_Code) define the structures (`Structures.h`), implement the operations (`Structures.cpp`), and dispatch console commands (`main.cpp`).
-- [Test inputs and transcripts](Tests) cover the inspection workflow, validation, pending edits, tree deletion, and queue cancellation. The runner checks output in order and covers interrupted input. [Latest results](Tests/results.txt)
-- [Execution screenshots](Screenshots) include current terminal output for cases 01–04, an interactive inspection, and the test summary.
+- [Structures.h](Source_Code/Structures.h) defines the node types and declares shared functions.
+- [Structures.cpp](Source_Code/Structures.cpp) implements the inventory, data structures and inspection operations.
+- [main.cpp](Source_Code/main.cpp) displays the menu and dispatches commands.
+- [Regression tests and transcripts](Tests) cover inspection, sorting, validation, undo, queued updates, BST deletion and circular queue wraparound. [Latest results](Tests/results.txt)
+- [Console screenshots](Screenshots) show the menu and the add, display, search, update and delete operations.
 - [Project report (PDF)](Report/CS212_Food_Expiration_Inspection_System_Report.pdf)
