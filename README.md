@@ -42,4 +42,4 @@ Enter food names as a single word and dates as `YYYYMMDD`. A batch stays in stoc
 - [main.cpp](Source_Code/main.cpp) displays the menu and dispatches commands.
 - [Regression tests and transcripts](Tests) cover inspection, sorting, validation, undo, queued updates, BST deletion and circular queue wraparound. [Latest results](Tests/results.txt)
 - [Console screenshots](Screenshots) show the menu and the add, display, search, update and delete operations.
-- [Project report (PDF)](Report/CS212_Food_Expiration_Inspection_System_Report.pdf)
+- [Project report (PDF)](Report/CS212_Food_Expiration_Inspection_System_Report.pdf) · Team discussion plan on page 2.
