@@ -24,7 +24,7 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic Source_Code/main.cpp Source_Code/Structu
 python Tests/run_tests.py .\build\food_inspection.exe
 ```
 
-In VS Code on macOS or Linux, use the **CS212: Build** task. In Visual Studio, add the three files from `Source_Code` to an empty C++ project and run with Ctrl+F5. Python 3 is required for the test runner.
+In Visual Studio, add the three files from `Source_Code` to an empty C++ project and run with Ctrl+F5. Python 3 is required for the test runner.
 
 ## Try an inspection
 
