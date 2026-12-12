@@ -82,6 +82,30 @@ CASES = {'01_inspection': ['Batches awaiting inspection (front to rear):\nID: 40
               'Exiting program...']}
 
 
+# Both stock listings must match every field and the original list order.
+STOCK = (
+    "Stock batches:\n"
+    "ID: 40 | Name: Yogurt | Quantity: 12 | Expiry: 20261206\n"
+    "ID: 20 | Name: Rice | Quantity: 5 | Expiry: 20261207\n"
+    "ID: 60 | Name: Milk | Quantity: 9 | Expiry: 20261208\n"
+    "\n===== Food Expiration Inspection System ====="
+)
+LIST_PROMPT = "Enter your choice: Enter batch ID to search in the Linked List: "
+CASES["08_linked_list_search"] = [
+    "15. Search a batch by ID (Linked List)",
+    "Enter your choice: Linked List is empty. No batches to search.",
+    STOCK,
+    LIST_PROMPT + "ID: 20 | Name: Rice | Quantity: 5 | Expiry: 20261207",
+    LIST_PROMPT + "Batch not found in the Linked List.",
+    LIST_PROMPT + "ID: 40 | Name: Yogurt | Quantity: 12 | Expiry: 20261206",
+    LIST_PROMPT + "ID: 60 | Name: Milk | Quantity: 9 | Expiry: 20261208",
+    LIST_PROMPT + "Invalid ID. Enter a positive number.",
+    STOCK,
+    "Batches in stock: 3\nBatches awaiting inspection: 0\nRemoved batches: 0",
+    "Exiting program...",
+]
+
+
 def main():
     binary = Path(sys.argv[1] if len(sys.argv) > 1 else "build/food_inspection").resolve()
     for name, expected in CASES.items():

@@ -14,6 +14,7 @@
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Invalid Choice! Please try again.
 
 ===== Food Expiration Inspection System =====
@@ -31,6 +32,7 @@ Enter your choice: Invalid Choice! Please try again.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Invalid Choice! Please try again.
 
 ===== Food Expiration Inspection System =====
@@ -48,6 +50,7 @@ Enter your choice: Invalid Choice! Please try again.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: No batches in stock.
 
 ===== Food Expiration Inspection System =====
@@ -65,6 +68,7 @@ Enter your choice: No batches in stock.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: No batches awaiting inspection.
 
 ===== Food Expiration Inspection System =====
@@ -82,6 +86,7 @@ Enter your choice: No batches awaiting inspection.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: No removed batches.
 
 ===== Food Expiration Inspection System =====
@@ -99,6 +104,7 @@ Enter your choice: No removed batches.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: No removed batches to restore.
 
 ===== Food Expiration Inspection System =====
@@ -116,6 +122,7 @@ Enter your choice: No removed batches to restore.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to search: Batch not found.
 
 ===== Food Expiration Inspection System =====
@@ -133,6 +140,7 @@ Enter your choice: Enter batch ID to search: Batch not found.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Invalid ID. Enter a positive number.
 
 ===== Food Expiration Inspection System =====
@@ -150,6 +158,7 @@ Enter your choice: Enter batch ID: Invalid ID. Enter a positive number.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Invalid quantity. Enter a positive number.
 
 ===== Food Expiration Inspection System =====
@@ -167,6 +176,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: I
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Invalid date.
 
 ===== Food Expiration Inspection System =====
@@ -184,6 +194,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -201,6 +212,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Duplicate ID. This batch already exists.
 
 ===== Food Expiration Inspection System =====
@@ -218,6 +230,7 @@ Enter your choice: Enter batch ID: Duplicate ID. This batch already exists.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -235,6 +248,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch is already awaiting inspection.
 
 ===== Food Expiration Inspection System =====
@@ -252,6 +266,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch is already await
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter today's date (YYYYMMDD): Invalid date.
 
 ===== Food Expiration Inspection System =====
@@ -269,6 +284,7 @@ Enter your choice: Enter today's date (YYYYMMDD): Invalid date.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Batches in stock: 1
 Batches awaiting inspection: 1
 Removed batches: 0
@@ -289,4 +305,5 @@ Removed batches stack is empty.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Exiting program...

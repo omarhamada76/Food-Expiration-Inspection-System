@@ -22,6 +22,7 @@ int main() {
         cout << "12. Display BST traversals\n";
         cout << "13. Show sizes\n";
         cout << "14. Exit\n";
+        cout << "15. Search a batch by ID (Linked List)\n";
         cout << "Enter your choice: ";
         choice = readNumber();
 
@@ -67,6 +68,9 @@ int main() {
             break;
         case 14:
             cout << "Exiting program...\n";
+            break;
+        case 15:
+            searchList();
             break;
         default:
             cout << "Invalid Choice! Please try again.\n";

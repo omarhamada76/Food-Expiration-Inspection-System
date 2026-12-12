@@ -46,4 +46,6 @@ void sortByExpiry();
 void showTraversals();
 void showSizes();
 
+void searchList();
+
 #endif

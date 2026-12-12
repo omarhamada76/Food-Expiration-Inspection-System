@@ -92,7 +92,7 @@ void preorderTraversal(Node* root) {
     preorderTraversal(root->right);
 }
 
-void printBatch(node* p) {
+void printBatch(const node* p) {
     cout << "ID: " << p->id << " | Name: " << p->name << " | Quantity: " << p->quantity << " | Expiry: " << p->expiryDate << endl;
 }
 
@@ -525,4 +525,30 @@ void showSizes() {
         cout << "Inspection queue is empty.\n";
     if (isStackEmpty())
         cout << "Removed batches stack is empty.\n";
+}
+
+void searchList() {
+    if (head == NULL) {
+        cout << "Linked List is empty. No batches to search.\n";
+        return;
+    }
+
+    cout << "Enter batch ID to search in the Linked List: ";
+    int id = readNumber();
+    if (id <= 0) {
+        cout << "Invalid ID. Enter a positive number.\n";
+        return;
+    }
+
+    const node* current = head;
+    while (current != NULL && current->id != id) {
+        current = current->next;
+    }
+
+    if (current == NULL) {
+        cout << "Batch not found in the Linked List.\n";
+        return;
+    }
+
+    printBatch(current);
 }

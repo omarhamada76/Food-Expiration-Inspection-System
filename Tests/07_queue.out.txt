@@ -14,6 +14,7 @@
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -31,6 +32,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -48,6 +50,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -65,6 +68,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -82,6 +86,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -99,6 +104,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -116,6 +122,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -133,6 +140,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -150,6 +158,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -167,6 +176,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -184,6 +194,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: Enter expiry date (YYYYMMDD): Batch added successfully.
 
 ===== Food Expiration Inspection System =====
@@ -201,6 +212,7 @@ Enter your choice: Enter batch ID: Enter food name (one word): Enter quantity: E
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -218,6 +230,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -235,6 +248,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -252,6 +266,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -269,6 +284,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -286,6 +302,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -303,6 +320,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -320,6 +338,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -337,6 +356,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -354,6 +374,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -371,6 +392,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Inspection queue is full.
 
 ===== Food Expiration Inspection System =====
@@ -388,6 +410,7 @@ Enter your choice: Enter batch ID to send for inspection: Inspection queue is fu
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter today's date (YYYYMMDD): Inspecting batch:
 ID: 1 | Name: Milk | Quantity: 5 | Expiry: 20261206
 Batch is not expired. It stays in stock.
@@ -407,6 +430,7 @@ Batch is not expired. It stays in stock.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Enter batch ID to send for inspection: Batch added to the inspection queue.
 
 ===== Food Expiration Inspection System =====
@@ -424,6 +448,7 @@ Enter your choice: Enter batch ID to send for inspection: Batch added to the ins
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Batches awaiting inspection (front to rear):
 ID: 2 | Name: Milk | Quantity: 5 | Expiry: 20261206
 ID: 3 | Name: Milk | Quantity: 5 | Expiry: 20261206
@@ -451,6 +476,7 @@ ID: 11 | Name: Milk | Quantity: 5 | Expiry: 20261206
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Batches in stock: 11
 Batches awaiting inspection: 10
 Removed batches: 0
@@ -471,4 +497,5 @@ Removed batches stack is empty.
 12. Display BST traversals
 13. Show sizes
 14. Exit
+15. Search a batch by ID (Linked List)
 Enter your choice: Exiting program...
